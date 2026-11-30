@@ -1095,10 +1095,6 @@ var F={
  cf:{m:[{bot:'<p class="ct2">Confira os dados do agendamento</p><div class="kv"><span>Data</span><b>01/12/2026</b><span>Horário</span><b>07:00</b></div>',q:"Confirma o agendamento?",L:1,cap:"Resumo antes de gravar: o cidadão confere e confirma.",tech:"estado=agendamento.confirmacao · nada gravado ainda · crédito=0"}],
   o:["Sim, confirmo","Alterar dia/hora","Cancelar atendimento"],full:true},
  a4:{m:[{bot:'<p>✅Seu agendamento foi realizado com sucesso para o dia 01/12/2026, às 07:00.</p><p>ATENÇÃO: NÃO HAVERÁ ATENDIMENTO PRESENCIAL PARA ESSE AGENDAMENTO. FAVOR NÃO COMPARECER À UNIDADE.</p><p>O atendimento pode demorar. Esteja disponível por algumas horas após o horário agendado.</p><p>Para acompanhar, alterar ou enviar documentos antecipadamente, acesse nosso Portal de Atendimento:</p><p>• Acesso rápido: com CPF e código de acesso: ABC12<br>• Acesso completo: pelo gov.br</p><p>Mesmo com acesso básico, você poderá visualizar e alterar seu agendamento e, em casos específicos, antecipar documentos para agilizar seu atendimento.</p><p>👉<a href="#" data-fake="1" class="plink">Acesse o Portal aqui</a></p>',L:1,cap:"Agendamento gravado uma única vez. Conversa resolvida sem IA.",tech:"idempotência no agendamento · código de acesso fictício · crédito=0 · Camada 3 não acionada"}]},
- b1f:{m:[{internal:true,L:2,cap:"O NLP leve não reconheceu nenhum assunto da Defensoria.",tech:"NLP: confiança 0,08 < limiar (70% a 80%) · aciona a Camada 3"},
-        {internal:true,L:3,seal:"ia",cap:"A IA também não tem certeza: o texto está fora do contexto.",tech:"motor: assunto=fora_do_escopo · confiança abaixo do limiar · nenhuma resposta inventada"},
-        {bot:'<p>Não entendi bem. Escreva de outro jeito ou escolha uma das opções abaixo.</p>',L:1,cap:"Quando a IA não tem certeza, a Júlia pede para reescrever ou oferece opções, e o cidadão nunca fica sem saída.",tech:"fallback por regra · reescrita ou atalhos · tentativa 1 de 3 · depois: atendimento humano"}],
-  o:["Pensão alimentícia","Guarda ou visitas de filhos","Falar com um atendente"]},
  b2:{m:[{internal:true,L:2,cap:"O NLP leve não teve confiança suficiente.",tech:"NLP: confiança 0,52 < limiar (70% a 80%) · aciona a Camada 3"},
         {internal:true,L:3,seal:"ia",cap:"Dados pessoais viram marcadores antes da IA.",tech:"mascaramento regex + NER pt-BR: [NOME] [ENDERECO] · dado criminal: não"},
         {bot:'<p>Entendi sua dúvida sobre a pensão após a mudança de estado. Um defensor pode orientar o seu caso.</p>',q:"Como você prefere seguir?",L:3,cap:"A IA respondeu e o orquestrador retoma o controle.",tech:"motor via interface compatível com OpenAI: Bedrock ou Ollama + Qwen3 (a análise técnica decide) · resposta validada pelo orquestrador · Copilot só em tópico legado"}],
@@ -1126,11 +1122,10 @@ var SC=[
  {name:"Cenário 2: Dúvida livre",steps:[
    {n:"start",t:"Abertura"},
    {n:"n1",t:"Pedido do relato",a:["b","Novo Agendamento"]},
-   {n:"b1f",t:"Texto fora do contexto",a:["t","qual a previsão do tempo amanhã?"]},
-   {n:"b2",t:"NLP, mascaramento e IA",a:["t","meu ex mudou de estado, como fica a pensão do meu filho?"],sugs:["Diminuir Valor ou Parar de Pagar Pensão","Cobrar Pensão","Cobrar os Meses Atrasados"]},
+   {n:"b2",t:"NLP, mascaramento e IA",a:["t","meu ex mudou de estado, como fica a pensão do meu filho?"]},
    {n:"h1",t:"Handoff ao atendente",a:["b","Falar com um atendente"]}],
-  who:"A Júlia com IA em dois momentos (texto fora do contexto e dúvida), depois um atendente",
-  tech:"texto fora do contexto → IA sem certeza → pede reescrita ou opções → NLP 0,52 < limiar → mascaramento regex + NER → motor (Bedrock ou Ollama + Qwen3, a análise técnica decide) → handoff Omnichannel"},
+  who:"A Júlia com IA em um passo, depois um atendente",
+  tech:"relato → NLP 0,52 < limiar → mascaramento regex + NER → motor (Bedrock ou Ollama + Qwen3, a análise técnica decide) → handoff Omnichannel"},
  {name:"Cenário 3: Assunto criminal",steps:[
    {n:"start",t:"Abertura"},
    {n:"n1",t:"Pedido do relato",a:["b","Novo Agendamento"]},
@@ -1176,9 +1171,9 @@ function row(who,html,label,L){
 function typing(){var r=document.createElement("div");r.className="row";r.innerHTML='<div class="sp"></div><div class="col"><div class="bub typ" aria-label="Júlia está digitando"><i></i><i></i><i></i></div></div>';chat.appendChild(r);scroll();return r}
 function inputMode(mode,text){var b=$("#lcin");b.classList.toggle("off",mode==="off");b.classList.toggle("typing",mode==="typing");var ph=$("#ph");ph.textContent=text||(mode==="off"?"Escolha uma opção acima":"Ex.: preciso de remédio, quero cobrar pensão ou agendar");ph.classList.toggle("typed",!!text);if(mode!=="typing")sugShow(false)}
 var SUG=[],SUGT=null;
-function sugShow(on){var g=$("#lcsug");if(!g)return;
+function sugShow(on){var g=$("#lcsug");if(!g)return;if(on&&(!SUGT||SUG.indexOf(SUGT)<0||$("#chat .qr button.go, #chat .rd.go, #chat .lc-svc .qr button.go")))on=false;
   if(!on){$$("button",g).forEach(function(e){e.remove()});g.classList.remove("show");return}
-  if(!g.querySelector("button")){SUG.forEach(function(t){var e=document.createElement("button");e.type="button";e.className="sg";e.dataset.v=t;e.textContent=t;e.insertAdjacentHTML("beforeend",'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');if(t!==SUGT){e.disabled=true;e.classList.add("off")}e.onclick=function(){if(e.classList.contains("go"))doNext()};g.appendChild(e)})}
+  if(!g.querySelector("button")){SUG.forEach(function(t){var e=document.createElement("button");e.type="button";e.className="sg";e.dataset.v=t;e.textContent=t;e.insertAdjacentHTML("beforeend",'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');if(t!==SUGT){e.disabled=true;e.classList.add("off")}else e.classList.add("go");e.onclick=function(){if(!e.classList.contains("go"))return;var tk=S.token;(function tryN(){if(tk!==S.token)return;if(S.busy)setTimeout(tryN,120);else doNext()})()};g.appendChild(e)})}
   g.classList.add("show")}
 function playNode(id,my){
   var node=F[id];if(node.block)S.blocked=true;
@@ -1326,7 +1321,7 @@ function afterStep(my){
     p=Promise.resolve(rb);
   }else{
     setInstr("O texto do cidadão já está no campo. Clique no botão de enviar, que está pulsando.");
-    SUG=nx.sugs||[];SUGT=null;sugShow(false);p=typeIn(nx.a[1],my,!!nx.sugs,false).then(function(){if(my!==S.token)return null;sendB.disabled=false;sendB.classList.add("go");return sendB});
+    SUG=[];SUGT=null;sugShow(false);p=typeIn(nx.a[1],my,false,false).then(function(){if(my!==S.token)return null;sendB.disabled=false;sendB.classList.add("go");return sendB});
   }
   p.then(function(el){if(my!==S.token)return;S.busy=false;if(focus&&el)el.focus({preventScroll:true});scroll();schedule()});
 }
