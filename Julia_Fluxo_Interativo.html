@@ -556,6 +556,98 @@ h2{font-size:clamp(24px,2.6vw,32px)}
 @media (max-width:820px){.rm{padding-top:0}.hub{grid-template-columns:1fr;gap:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .rules .note{display:block;margin-top:4px;font-size:13.5px}
+
+/* v9: widget no layout do portal real da Júlia */
+.sim{grid-template-columns:480px minmax(0,530px);gap:40px}
+.lc{width:480px;background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(15,40,30,.18),0 2px 8px rgba(0,0,0,.06);font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1f2937}
+.lc-h{background:#1b7a5c;height:76px;flex:0 0 76px;padding:0 18px;gap:12px}
+.lc-h .lc-av{width:50px;height:50px;flex:0 0 50px;border:2px solid rgba(255,255,255,.85)}
+.lc-h .tt{flex:1;color:#fff;font-size:18px;font-weight:700;line-height:1.15}
+.lc-h .tt small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:400;color:#fff;opacity:.95;margin-top:3px}
+.lc-h .tt small i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.25)}
+.lc-h .ic{padding:6px;opacity:.95}
+.lc-body{background:#f3f4f6;padding:16px 16px 10px;gap:4px}
+.row{gap:10px;margin-top:10px}
+.row .ju,.row .sp{flex:0 0 30px;height:30px}
+.row .ju{font-size:11px}
+.bub{border:1px solid #e5e7eb;border-radius:16px;padding:12px 16px;line-height:1.45;max-width:340px;font-size:14px;color:#1f2937}
+.bub a{color:#1b7a5c;font-weight:600}
+.bub hr{display:none}
+.bub .q{font-weight:700;margin:10px 0 0;color:#1f2937}
+.ts{font-size:11px;color:#9ca3af;margin:4px 0 2px 4px}
+.me{max-width:320px;margin-top:12px}
+.me .bub{background:#1b7a5c;border-color:#1b7a5c;color:#fff;border-radius:16px;display:flex;flex-direction:column}
+.me .bub .tsi{align-self:flex-end;font-size:10.5px;color:rgba(255,255,255,.72);margin-top:4px}
+.me .ts{display:none}
+.sysl{font-size:12px;color:#6b7280;background:#e5e7eb;border-radius:999px;padding:3px 12px}
+.typ{padding:12px 16px}
+.typ i{background:#9ca3af}
+/* opções: cartão inicial e pílulas */
+.lc-start{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px 16px 16px;margin-top:8px;max-width:340px}
+.lc-start .st{font-weight:700;color:#0f4c3a;font-size:15px;margin:0 0 10px}
+.qr{gap:8px;margin-top:0}
+.qr button{border:1.5px solid #b7cbc2;border-radius:8px;color:#0f4c3a;font-weight:700;font-size:14px;min-height:45px;padding:10px 12px;background:#fff}
+.qr button:hover{background:#f2f8f5;border-color:#1b7a5c}
+.qr button:disabled{border-color:#e5e7eb;color:#9ca3af;background:#fff}
+.qr button.sel:disabled{border-color:#1b7a5c;color:#0f4c3a;background:#f2f8f5}
+.qr.pl{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qr.pl button{width:auto;min-height:0;border:1.5px solid #1b7a5c;border-radius:999px;padding:6px 14px;font-size:13px}
+.qr.pl button:disabled{border-color:#d1d5db}
+.qr.pl button.sel:disabled{border-color:#1b7a5c;background:#f2f8f5;color:#0f4c3a}
+.qr button.go{border-color:#1b7a5c;border-width:2px;color:#0f4c3a}
+/* rodapé: campo arredondado e envio */
+.lc-in{position:relative;background:#fff;border-top:1px solid #eef0f2;padding:12px 14px;height:70px;flex:0 0 70px;gap:10px}
+.lc-in .clip{display:none}
+.lc-in .fld{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:46px;border:1.5px solid #b7cbc2;border-radius:14px;padding:0 12px 0 14px;background:#fff}
+.lc-in .ph{font-size:14px;color:#6b7280}
+.lc-in.off .ph{color:#9ca3af}
+.lc-in .ud{display:flex;flex-direction:column;gap:3px;flex:0 0 auto}
+.lc-in .ud i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent}
+.lc-in .ud i:first-child{border-bottom:5px solid #9ca3af}.lc-in .ud i:last-child{border-top:5px solid #9ca3af}
+.lc-in.typing{box-shadow:none}
+.lc-in.typing .fld{border-color:#1b7a5c;box-shadow:0 0 0 3px rgba(27,122,92,.15)}
+.send{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:#0f4c3a;color:#fff;padding:0}
+.send:disabled{opacity:.55}
+.send.go{background:#0f4c3a;color:#fff;opacity:1}
+/* painel de assuntos sugeridos */
+.lc-sug{position:absolute;left:14px;right:70px;bottom:64px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.12);padding:12px 6px 6px;flex-direction:column;gap:0;z-index:3}
+.lc-sug small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;font-weight:600;padding:0 10px 6px}
+.lc-sug span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;font-weight:700;font-size:13.5px;color:#0f4c3a}
+.lc-sug span:first-of-type{background:#f2f8f5}
+.lc-sug span svg{flex:0 0 auto}
+/* estado fechado: pílula flutuante */
+.lc-closed{display:flex;justify-content:flex-end;margin-top:4vh}
+.lc-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px 6px 6px 18px;font-family:"Segoe UI",Arial,sans-serif}
+.lc-pill b{font-size:13px;font-weight:600;color:#0f4c3a}
+.lc-pill .avimg{width:44px;height:44px;border-radius:50%}
+@media (max-width:1100px){.sim{grid-template-columns:420px minmax(0,1fr);gap:28px}.lc{width:420px}}
+@media (max-width:820px){.lc{width:100%;max-width:480px}}
+
+/* v10: confirmação, cadastro e largura */
+.sim{grid-template-columns:550px minmax(0,530px);gap:40px}
+.lc{width:550px}
+.bub,.lc-start{max-width:400px}
+.me{max-width:360px}
+.lc-pill{border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.lc-pill:hover,.lc-pill:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.16)}
+.lc-cad{background:#f2f8f5;border:1px solid #cfe5da;border-radius:20px;padding:18px 18px 16px;margin-top:8px;max-width:440px}
+.lc-cad .ct{margin:0 0 12px;font-size:20px;font-weight:700;color:#0f4c3a}
+.lc-cad .cg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.lc-cad .cf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.lc-cad .cf.full{grid-column:1/-1}
+.lc-cad .cl{font-size:12px;font-weight:700;color:#4b5563}
+.lc-cad .ci{display:flex;align-items:center;height:50px;box-sizing:border-box;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:0 12px;font-size:13.5px;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .3s}
+.lc-cad .ci.fill{color:#1f2937}
+.lc-cad.ok .ci{border-color:#1b7a5c;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5L19 7' fill='none' stroke='%231b7a5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center no-repeat;padding-right:30px}
+.lc-cad .cn{margin:10px 0 0;font-size:11px;color:#6b7280}
+.qr.cad{margin-top:10px}
+.qr.cad button{background:#0f4c3a;border:0;border-radius:12px;color:#fff;font-weight:700;min-height:46px}
+.qr.cad button:hover{background:#0b3d2e}
+.qr.cad button.go{background:#0f4c3a;color:#fff;border:0}
+.qr.cad button:disabled,.qr.cad button.sel:disabled{background:#1b7a5c;color:#fff;opacity:.9}
+@media (max-width:1260px){.sim{grid-template-columns:480px minmax(0,1fr);gap:32px}.lc{width:480px}}
+@media (max-width:1100px){.sim{grid-template-columns:420px minmax(0,1fr);gap:28px}.lc{width:420px}}
+@media (max-width:820px){.sim{grid-template-columns:1fr}.lc{width:100%;max-width:550px}}
 </style>
 </head>
 <body>
@@ -668,21 +760,23 @@ h2{font-size:clamp(24px,2.6vw,32px)}
       <button class="card k2" data-sc="2"><span class="n">3</span><b>Assunto criminal</b><span class="r">Direto ao atendente</span><span class="rs">Sem automação e sem IA. Vai direto para uma pessoa.</span><span class="ls">Camadas 0, 1 e 4</span></button>
     </div>
     <label class="opt"><input type="checkbox" id="cepErr" checked> No cenário 1, incluir um CEP digitado errado (validação com tentativa 1 de 3)</label>
+    <div class="lc-closed"><button class="lc-pill" id="lcPill" aria-label="Abrir o chat da Júlia no cenário 1, pensão alimentícia"><b>Como posso ajudar?</b><span class="avimg" aria-hidden="true"></span></button></div>
   </div>
   <div class="sim" id="sim" hidden>
     <div class="simL">
       <div class="lc" id="lc" role="region" aria-label="Janela de chat simulada da Júlia">
         <div class="lc-h">
           <div class="lc-av avimg" role="img" aria-label="Avatar da Júlia"></div>
-          <div class="tt">Júlia</div>
-          <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12" stroke="#fff" stroke-width="2"/></svg></span>
+          <div class="tt">Júlia<small><i aria-hidden="true"></i>Assistente virtual</small></div>
+          <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.34-5.66M20 4v5h-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#fff" stroke-width="2"/></svg></span>
         </div>
         <div class="lc-body" id="chat" role="log" aria-live="polite" aria-relevant="additions" aria-label="Mensagens da conversa"></div>
         <div class="lc-in off" id="lcin">
           <svg class="clip" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5l-8 8a2.5 2.5 0 003.5 3.5l8-8a4.5 4.5 0 00-6.4-6.4l-8 8a6.5 6.5 0 009.2 9.2l7-7" fill="none" stroke="#605E5C" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span class="ph" id="ph">Digite sua mensagem</span>
-          <button class="send" id="send" disabled aria-label="Enviar mensagem"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4l3 8-3 8zM6 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+          <div class="lc-sug" id="lcsug" aria-hidden="true"><small>Assuntos sugeridos</small></div>
+          <div class="fld"><span class="ph" id="ph">Ex.: preciso de remédio, quero cobrar pensão ou agendar</span><span class="ud" aria-hidden="true"><i></i><i></i></span></div>
+          <button class="send" id="send" disabled aria-label="Enviar mensagem"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       <p class="hint">O cidadão segue conversando com a mesma Júlia. O que muda é o que roda por trás.</p>
@@ -928,14 +1022,20 @@ var F={
  a1e:{m:[{bot:'<p>O CEP precisa ter 8 números. Digite novamente, por exemplo: 12345-678.</p>',L:1,cap:"CEP inválido barrado. A pergunta volta com orientação.",tech:"validação CEP: falhou · tentativa 1 de 3 · depois: redireciona ao atendimento humano"}]},
  a2:{m:[{bot:'<p>Encontrei a unidade que atende a sua região.</p>',L:1,cap:"CEP validado e unidade localizada no DOL.",tech:"validação CEP: ok · adaptador DOL: unidade por CEP · regionalização ok"},
         {bot:'<p>Conte em poucas palavras o que está acontecendo.</p>',L:1,cap:"O orquestrador libera o texto livre.",tech:"estado=alimentos.relato · campo_livre=visível"}]},
- a3:{m:[{bot:'<p>Entendi: <b>pensão em atraso</b>.</p>',L:2,cap:"O NLP leve reconheceu a intenção, sem IA.",tech:"NLP: intenção pensao_atraso · confiança 0,90 ≥ limiar (70% a 80%) · sem chamada ao motor"},
+ a3:{m:[{bot:'<p>Entendi que o assunto é <b>“Cobrar Pensão”</b>. Está correto?</p>',L:2,cap:"O NLP leve reconheceu a intenção, sem IA, e pede confirmação.",tech:"NLP: intenção pensao_atraso → assunto Cobrar Pensão · confiança 0,90 ≥ limiar (70% a 80%) · sem chamada ao motor"}],
+  o:["Sim, é isso","Não, corrigir"]},
+ a3k:{m:[{bot:'<p>Perfeito. Para seguir com o agendamento, preencha o seu cadastro.</p>',L:1,cap:"Assunto confirmado. O orquestrador abre o cadastro.",tech:"estado=alimentos.cadastro · render=formulário · dados pessoais ficam na Camada 1"}],
+  form:true},
+ a3v:{m:[{bot:'<p>Cadastro validado.</p>',L:1,cap:"Validação dos campos feita em código, sem IA.",tech:"validação CPF, CEP, telefone, e-mail e data · dados pessoais não vão à IA · crédito=0"},
         {bot:'<p>Tenho estes horários disponíveis na sua unidade.</p>',q:"Escolha um horário:",L:1,cap:"O orquestrador consulta a agenda e mostra as vagas.",tech:"estado=alimentos.agenda · render=calendário · agenda via API · crédito=0"}],
   o:["Terça-feira, 10h","Quinta-feira, 14h"]},
  a4:{m:[{bot:'<p>Pronto! Seu atendimento foi agendado. Você vai receber a confirmação.</p>',L:1,cap:"Agendamento gravado uma única vez. Conversa resolvida sem IA.",tech:"idempotência no agendamento · sem agendamento duplicado · crédito=0 · Camada 3 não acionada"}]},
  b1:{m:[{bot:'<p>Claro. Escreva sua dúvida em poucas palavras.</p>',L:1,cap:"Texto livre liberado.",tech:"estado=duvida.relato · campo_livre=visível"}]},
  b2:{m:[{internal:true,L:2,cap:"O NLP leve não teve confiança suficiente.",tech:"NLP: confiança 0,52 < limiar (70% a 80%) · aciona a Camada 3"},
         {internal:true,L:3,seal:"ia",cap:"Dados pessoais viram marcadores antes da IA.",tech:"mascaramento regex + NER pt-BR: [NOME] [ENDERECO] · dado criminal: não"},
-        {bot:'<p>Entendi sua dúvida sobre a pensão após a mudança de estado. Um defensor pode orientar o seu caso.</p>',q:"Como você prefere seguir?",L:3,cap:"A IA respondeu e o orquestrador retoma o controle.",tech:"motor via interface compatível com OpenAI: Bedrock ou Ollama + Qwen3 (a análise técnica decide) · Copilot só em tópico legado"}],
+        {bot:'<p>Entendi que o assunto é <b>“Pensão alimentícia”</b>. Está correto?</p>',L:3,cap:"A IA classificou o assunto e o orquestrador pede confirmação.",tech:"motor via interface compatível com OpenAI: Bedrock ou Ollama + Qwen3 (a análise técnica decide) · Copilot só em tópico legado"}],
+  o:["Sim, é isso","Não, corrigir"]},
+ b3:{m:[{bot:'<p>Entendi sua dúvida sobre a pensão após a mudança de estado. Um defensor pode orientar o seu caso.</p>',q:"Como você prefere seguir?",L:3,cap:"A IA respondeu e o orquestrador retoma o controle.",tech:"resposta da IA validada pelo orquestrador · próxima etapa por regra · crédito usado: 1 chamada"}],
   o:["Agendar atendimento","Falar com um atendente"]},
  c1:{block:true,m:[{bot:'<p>Para assuntos da área criminal, vou transferir você para um atendente.</p>',L:1,cap:"Área criminal: nenhum modelo de IA é usado.",tech:"rota determinística · Camadas 2 e 3 bloqueadas · sem exibição em tela aberta"}],next:"h1"},
  h1:{m:[{sys:"Transferindo para um atendente",L:4,seal:"hum",cap:"Handoff: o atendente recebe a conversa e o histórico.",tech:"handoff Dynamics Omnichannel · contexto preservado · IDs correlacionados (orquestrador, Copilot, Dynamics)"},
@@ -948,15 +1048,18 @@ var SC=[
    {n:"a1",t:"Pedido do CEP",a:["b","Pensão alimentícia"]},
    {n:"a1e",t:"CEP inválido",a:["t","1234"],cep:true},
    {n:"a2",t:"CEP validado e relato",a:["t","12345-678"]},
-   {n:"a3",t:"Intenção e horários",a:["t","o pai do meu filho parou de pagar a pensão faz 3 meses"]},
+   {n:"a3",t:"Intenção e confirmação",a:["t","o pai do meu filho parou de pagar a pensão faz 3 meses"]},
+   {n:"a3k",t:"Cadastro",a:["b","Sim, é isso"]},
+   {n:"a3v",t:"Validação e horários",a:["b","Validar cadastro"]},
    {n:"a4",t:"Agendamento",a:["b","Terça-feira, 10h"]}],
   who:"A Júlia, só com regras e NLP leve",
-  tech:"estado → validação CEP → DOL → NLP 0,90 ≥ limiar → agenda via API → idempotência"},
+  tech:"estado → validação CEP → DOL → NLP 0,90 ≥ limiar → confirmação → cadastro validado → agenda via API → idempotência"},
  {name:"Cenário 2: Dúvida livre",steps:[
    {n:"start",t:"Abertura"},
    {n:"n1",t:"Menu de assuntos",a:["b","Novo Agendamento"]},
    {n:"b1",t:"Texto livre",a:["b","Outro assunto"]},
    {n:"b2",t:"NLP, mascaramento e IA",a:["t","meu ex mudou de estado, como fica a pensão do meu filho?"]},
+   {n:"b3",t:"Confirmação e resposta",a:["b","Sim, é isso"]},
    {n:"h1",t:"Handoff ao atendente",a:["b","Falar com um atendente"]}],
   who:"A Júlia com IA em um passo, depois um atendente",
   tech:"NLP 0,52 < limiar → mascaramento regex + NER → motor (Bedrock ou Ollama + Qwen3, a análise técnica decide) → handoff Omnichannel"},
@@ -999,11 +1102,13 @@ function avatar(who){return who==="ag"?'<div class="ju ag" aria-hidden="true">AT
 function row(who,html,label,L){
   var r=document.createElement("div");r.className="row";if(!instant)r.classList.add("anim");
   var first=S.lastWho!==who;S.lastWho=who;
-  r.innerHTML=(first?avatar(who):'<div class="sp"></div>')+'<div class="col"><div class="bub">'+html+'</div><div class="ts">'+label+' - '+hhmm()+'<span class="lyr">Camada '+L+'</span></div></div>';
+  r.innerHTML=(first?avatar(who):'<div class="sp"></div>')+'<div class="col"><div class="bub">'+html+'</div><div class="ts">'+(label==="Atendente"?"Atendente - ":"")+'Agora<span class="lyr">Camada '+L+'</span></div></div>';
   chat.appendChild(r);return r;
 }
 function typing(){var r=document.createElement("div");r.className="row";r.innerHTML='<div class="sp"></div><div class="col"><div class="bub typ" aria-label="Júlia está digitando"><i></i><i></i><i></i></div></div>';chat.appendChild(r);scroll();return r}
-function inputMode(mode,text){var b=$("#lcin");b.classList.toggle("off",mode==="off");b.classList.toggle("typing",mode==="typing");var ph=$("#ph");ph.textContent=text||(mode==="off"?"Escolha uma opção acima":"Digite sua mensagem");ph.classList.toggle("typed",!!text)}
+function inputMode(mode,text){var b=$("#lcin");b.classList.toggle("off",mode==="off");b.classList.toggle("typing",mode==="typing");var ph=$("#ph");ph.textContent=text||(mode==="off"?"Escolha uma opção acima":"Ex.: preciso de remédio, quero cobrar pensão ou agendar");ph.classList.toggle("typed",!!text);if(mode!=="typing")sugShow(false)}
+var SUG=["Cobrar os Meses Atrasados","Se Defender de um Processo que estão Cobrando Pensão","Cobrar Pensão","Cobrança indevida"];
+function sugShow(on){var g=$("#lcsug");if(!g)return;if(on&&!g.querySelector("span")){SUG.forEach(function(t){var e=document.createElement("span");e.textContent=t;e.insertAdjacentHTML("beforeend",'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#1b7a5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');g.appendChild(e)})}g.classList.toggle("show",!!on)}
 function playNode(id,my){
   var node=F[id];if(node.block)S.blocked=true;
   var p=Promise.resolve(),last=null;
@@ -1026,10 +1131,26 @@ function playNode(id,my){
     if(node.o&&last){
       var q=document.createElement("div");q.className="qr";q.setAttribute("role","group");q.setAttribute("aria-label","Opções");
       node.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.dataset.v=o;b.onclick=function(){optClick(b)};q.appendChild(b)});
-      last.querySelector(".bub").appendChild(q);scroll();
+      if(id==="start"){var cd=document.createElement("div");cd.className="lc-start";cd.innerHTML='<p class="st">Como deseja começar?</p>';cd.appendChild(q);last.querySelector(".col").insertBefore(cd,last.querySelector(".ts"))}
+      else{q.classList.add("pl");last.querySelector(".bub").appendChild(q)}
+      scroll();
     }
+    if(node.form&&last){last.querySelector(".col").insertBefore(cadForm(),last.querySelector(".ts"));scroll()}
     if(node.next)return wait(400).then(function(){if(my===S.token)return playNode(node.next,my)});
   });
+}
+var CAD=[["Nome completo","Nome Sobrenome (exemplo)",1],["CPF","000.000.000-00"],["RG ou RNE","00.000.000-0"],["CEP","12345-678"],["Número da residência","123"],["Telefone com DDD","(11) 90000-0000"],["E-mail","cidadao@exemplo.com"],["Data de nascimento","01/01/1990"],["Nome completo da mãe","Nome Sobrenome (exemplo)",1]];
+var CADPH={"Nome completo":"Nome completo","CPF":"000.000.000-00","RG ou RNE":"12.345.678-X","CEP":"00000-000","Número da residência":"Ex.: 123","Telefone com DDD":"(11) 91234-5678","E-mail":"nome@exemplo.com","Data de nascimento":"DD/MM/AAAA","Nome completo da mãe":"Nome completo da mãe"};
+function cadForm(){
+  var f=document.createElement("div");f.className="lc-cad";f.setAttribute("role","group");f.setAttribute("aria-label","Cadastro");
+  var h='<p class="ct">Cadastro</p><div class="cg">';
+  CAD.forEach(function(c){h+='<div class="cf'+(c[2]?' full':'')+'"><span class="cl">'+c[0]+' *</span><span class="ci" data-ph="'+CADPH[c[0]]+'" data-v="'+c[1]+'">'+CADPH[c[0]]+'</span></div>'});
+  f.innerHTML=h+'</div><p class="cn">Dados fictícios de exemplo.</p>';
+  var q=document.createElement("div");q.className="qr cad";var b=document.createElement("button");b.textContent="Validar cadastro";b.dataset.v="Validar cadastro";b.onclick=function(){optClick(b)};q.appendChild(b);f.appendChild(q);
+  var ins=$$(".ci",f),i=0;
+  if(instant||reduce)ins.forEach(function(e){e.textContent=e.dataset.v;e.classList.add("fill")});
+  else (function tick(){if(i>=ins.length||!f.isConnected&&i>0)return;var e=ins[i++];e.textContent=e.dataset.v;e.classList.add("fill");setTimeout(tick,110)})();
+  return f;
 }
 function optClick(b){
   if(b.disabled)return;
@@ -1041,11 +1162,12 @@ sendB.onclick=function(){if(sendB.classList.contains("go"))doNext()};
 function doAction(a){
   if(a[0]==="b"){
     var b=$$(".qr button",chat).filter(function(x){return !x.disabled&&x.dataset.v===a[1]}).pop();
-    if(b){$$("button",b.parentNode).forEach(function(x){x.disabled=true;x.classList.remove("go")});b.classList.add("sel")}
+    if(b){$$("button",b.parentNode).forEach(function(x){x.disabled=true;x.classList.remove("go")});b.classList.add("sel");
+      var cf=b.closest(".lc-cad");if(cf){cf.classList.add("ok");$$(".ci",cf).forEach(function(e){e.textContent=e.dataset.v;e.classList.add("fill")});b.textContent="Cadastro validado"}}
     return Promise.resolve();
   }
   sendB.classList.remove("go");sendB.disabled=true;
-  var r=document.createElement("div");r.className="me";if(!instant)r.classList.add("anim");r.innerHTML='<div class="bub"></div><div class="ts">Você - '+hhmm()+'<span class="lyr">Camada 0</span></div>';r.querySelector(".bub").textContent=a[1];
+  var r=document.createElement("div");r.className="me";if(!instant)r.classList.add("anim");r.innerHTML='<div class="bub"><span class="tx"></span><span class="tsi">Agora</span></div><div class="ts"><span class="lyr">Camada 0</span></div>';r.querySelector(".tx").textContent=a[1];
   chat.appendChild(r);S.lastWho="me";inputMode("off","Aguarde a resposta");
   hl(r.querySelector(".bub"));setLayer({L:0,cap:"O canal recebe o texto e entrega ao orquestrador.",tech:"Camada 0 → Camada 1 · mensagem no contrato semântico · logs sem payload sensível"});
   scroll();return wait(700);
@@ -1057,9 +1179,10 @@ function renderStep(i,my){
 }
 function typeIn(text,my){
   inputMode("typing","");var ph=$("#ph");
-  if(instant||reduce){ph.textContent=text;return Promise.resolve()}
+  var sg=/pens/i.test(text);
+  if(instant||reduce){ph.textContent=text;if(sg)sugShow(true);return Promise.resolve()}
   var n=0;
-  return new Promise(function(res){(function tick(){if(my!==S.token)return res();n=Math.min(text.length,n+2);ph.innerHTML="";ph.textContent=text.slice(0,n);var c=document.createElement("span");c.className="caret";ph.appendChild(c);if(n<text.length)setTimeout(tick,35);else{setTimeout(function(){if(c.parentNode)c.remove();res()},250)}})()});
+  return new Promise(function(res){(function tick(){if(my!==S.token)return res();n=Math.min(text.length,n+2);ph.innerHTML="";ph.textContent=text.slice(0,n);if(sg&&n>=4)sugShow(true);var c=document.createElement("span");c.className="caret";ph.appendChild(c);if(n<text.length)setTimeout(tick,35);else{setTimeout(function(){if(c.parentNode)c.remove();res()},250)}})()});
 }
 function progress(){
   var N=S.steps.length,k=S.k;
@@ -1080,7 +1203,7 @@ function afterStep(my){
     setInstr("Clique no botão destacado no chat: “"+nx.a[1]+"”.");
     p=Promise.resolve(b);
   }else{
-    setInstr("O texto do cidadão já está no campo. Clique no avião destacado para enviar.");
+    setInstr("O texto do cidadão já está no campo. Clique no botão de enviar destacado para enviar.");
     p=typeIn(nx.a[1],my).then(function(){sendB.disabled=false;sendB.classList.add("go");return sendB});
   }
   p.then(function(el){if(my!==S.token)return;S.busy=false;if(focus&&el)el.focus({preventScroll:true});scroll();schedule()});
@@ -1148,6 +1271,7 @@ $("#play").onclick=function(){
 };
 $("#back").onclick=back;$("#restart").onclick=restart;$("#swap").onclick=swap;
 $$(".card",pickEl).forEach(function(c){c.onclick=function(){start(+c.dataset.sc)}});
+$("#lcPill").onclick=function(){start(0)};
 chat.addEventListener("click",function(e){if(e.target.closest("a[data-fake]"))e.preventDefault()});
 
 
