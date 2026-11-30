@@ -648,6 +648,49 @@ h2{font-size:clamp(24px,2.6vw,32px)}
 @media (max-width:1260px){.sim{grid-template-columns:480px minmax(0,1fr);gap:32px}.lc{width:480px}}
 @media (max-width:1100px){.sim{grid-template-columns:420px minmax(0,1fr);gap:28px}.lc{width:420px}}
 @media (max-width:820px){.sim{grid-template-columns:1fr}.lc{width:100%;max-width:550px}}
+
+/* v12: lista de serviços e selo */
+.lc-demo{font-size:11px;font-weight:600;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lc-svc{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:12px 16px 10px;margin-top:8px;max-width:400px}
+.lc-svc .st{font-weight:700;color:#0f4c3a;font-size:14.5px;margin:0 0 6px}
+.lc-svc .req{color:#dc2626}
+.lc-svc .rl{display:flex;flex-direction:column}
+.lc-svc .rd{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:8px;padding:4px 6px;font:inherit;font-size:13px;color:#1f2937;text-align:left;cursor:pointer}
+.lc-svc .rd:hover:not(:disabled){background:#f2f8f5}
+.lc-svc .rd i{flex:0 0 16px;width:16px;height:16px;box-sizing:border-box;border:2px solid #9ca3af;border-radius:50%;background:#fff}
+.lc-svc .rd[aria-checked="true"] i{border-color:#1b7a5c;box-shadow:inset 0 0 0 3px #fff;background:#1b7a5c}
+.lc-svc .rd[aria-checked="true"]{font-weight:700;color:#0f4c3a}
+.lc-svc .rd.go{background:#ecfdf5;box-shadow:0 0 0 2px #10B981;animation:pl 1.6s ease-in-out infinite}
+.lc-svc .rd:disabled{cursor:default;color:#9ca3af}
+.lc-svc .rd[aria-checked="true"]:disabled{color:#0f4c3a}
+.qr.sv{margin-top:8px}
+.qr.sv button{background:#fff;border:1.5px solid #0f4c3a;border-radius:8px;color:#0f4c3a;font-weight:700;min-height:42px}
+.qr.sv button.go{border-width:2px}
+.qr.sv button:disabled{border-color:#d1d5db;color:#9ca3af}
+.qr.sv button.sel:disabled{border-color:#1b7a5c;color:#0f4c3a;background:#f2f8f5}
+.lc-svc .or{margin:8px 0 0;font-size:13px;color:#4b5563;text-align:center}
+
+/* v13: lista clicável, sem sobreposição */
+.lc-sug{position:static;flex:0 0 auto;margin:0 14px 8px;box-shadow:none}
+.lc-svc:not(.done){border:1.5px solid #1b7a5c;box-shadow:0 0 0 4px rgba(27,122,92,.10)}
+.lc-svc .st{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.lc-svc .tap{margin-left:auto;font-size:10.5px;font-weight:700;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:1px 8px}
+.lc-svc.done .tap{display:none}
+.lc-svc .or{display:flex;align-items:center;justify-content:center;gap:6px;color:#0f4c3a;font-weight:600}
+.lc-svc.done .or{color:#9ca3af;font-weight:400}
+.qr.sv button.go{background:#0f4c3a;color:#fff;border-color:#0f4c3a;animation:pl 1.6s ease-in-out infinite}
+.lc-svc{max-width:450px}
+.lc-svc .rl{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.lc-svc .rd{align-items:flex-start;line-height:1.3}
+.lc-svc .rd i{margin-top:1px}
+
+/* v14: lista guiada, um destaque por vez */
+.lc-svc:not(.done){border:1px solid #e5e7eb;box-shadow:none}
+.lc-svc .rd.off,.lc-svc .rd.off:disabled{color:#c4c8cf;cursor:not-allowed;background:none}
+.lc-svc .rd.off i{border-color:#e5e7eb;background:#f9fafb}
+.lc-svc .rd:not(.off):not(:disabled){font-weight:600;color:#0f4c3a}
+.lc-svc .rd.go{animation:pl 1.6s ease-in-out infinite}
+.qr.sv button:not(.go):not(:disabled){border-color:#b7cbc2}
 </style>
 </head>
 <body>
@@ -768,14 +811,15 @@ h2{font-size:clamp(24px,2.6vw,32px)}
         <div class="lc-h">
           <div class="lc-av avimg" role="img" aria-label="Avatar da Júlia"></div>
           <div class="tt">Júlia<small><i aria-hidden="true"></i>Assistente virtual</small></div>
+          <span class="lc-demo">Simulação ilustrativa</span>
           <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.34-5.66M20 4v5h-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#fff" stroke-width="2"/></svg></span>
         </div>
         <div class="lc-body" id="chat" role="log" aria-live="polite" aria-relevant="additions" aria-label="Mensagens da conversa"></div>
+        <div class="lc-sug" id="lcsug" aria-hidden="true"><small>Assuntos sugeridos</small></div>
         <div class="lc-in off" id="lcin">
           <svg class="clip" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5l-8 8a2.5 2.5 0 003.5 3.5l8-8a4.5 4.5 0 00-6.4-6.4l-8 8a6.5 6.5 0 009.2 9.2l7-7" fill="none" stroke="#605E5C" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <div class="lc-sug" id="lcsug" aria-hidden="true"><small>Assuntos sugeridos</small></div>
-          <div class="fld"><span class="ph" id="ph">Ex.: preciso de remédio, quero cobrar pensão ou agendar</span><span class="ud" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="fld" title="Nesta demonstração, o texto do cidadão é digitado automaticamente."><span class="ph" id="ph">Ex.: preciso de remédio, quero cobrar pensão ou agendar</span><span class="ud" aria-hidden="true"><i></i><i></i></span></div>
           <button class="send" id="send" disabled aria-label="Enviar mensagem"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
@@ -1016,26 +1060,28 @@ var F={
   m:[{bot:function(){return '<p>'+hello()+'! Sou a Júlia, assistente virtual da Defensoria Pública de São Paulo. Estou aqui para entender seu problema e ajudar no seu agendamento.</p><p>Saiba mais sobre a Defensoria: <a href="#" data-fake="1">clique aqui</a></p><p>Nas próximas etapas, alguns dados pessoais poderão ser solicitados, respeitando a LGPD (Lei nº 13.709/2018).</p>'},
       q:"Escolha abaixo o que você deseja fazer:",L:1,seal:"sem",cap:"Saudação e menu por regra, sem IA.",tech:"estado=inicio · render=lista_escolhas · crédito=0"}],
   o:["Novo Agendamento","Consultar/Reagendar/Cancelar Agendamento"]},
- n1:{m:[{bot:'<p>Vamos começar o seu agendamento.</p>',q:"Sobre qual assunto você precisa de atendimento?",L:1,cap:"O orquestrador abre o fluxo de agendamento.",tech:"estado=agendamento.assunto · menu anterior desabilitado · crédito=0"}],
-  o:["Pensão alimentícia","Outro assunto","Área criminal"]},
+ n1:{m:[{bot:'<p>Vamos começar o seu agendamento.</p>',L:1,cap:"A lista de serviços continua como opção, e o texto livre é o novo caminho.",tech:"estado=agendamento.assunto · render=lista_servicos (9 opções) + campo_livre · menu anterior desabilitado · crédito=0"}],
+  svc:true},
  a1:{m:[{bot:'<p>Certo. Para localizar a unidade que atende você, digite o seu CEP.</p>',L:1,cap:"A etapa pede CEP: o campo de texto é liberado.",tech:"estado=alimentos.cep · campo_livre=visível · anexo=oculto"}]},
  a1e:{m:[{bot:'<p>O CEP precisa ter 8 números. Digite novamente, por exemplo: 12345-678.</p>',L:1,cap:"CEP inválido barrado. A pergunta volta com orientação.",tech:"validação CEP: falhou · tentativa 1 de 3 · depois: redireciona ao atendimento humano"}]},
  a2:{m:[{bot:'<p>Encontrei a unidade que atende a sua região.</p>',L:1,cap:"CEP validado e unidade localizada no DOL.",tech:"validação CEP: ok · adaptador DOL: unidade por CEP · regionalização ok"},
-        {bot:'<p>Conte em poucas palavras o que está acontecendo.</p>',L:1,cap:"O orquestrador libera o texto livre.",tech:"estado=alimentos.relato · campo_livre=visível"}]},
+        {bot:'<p>Para seguir com o agendamento, preencha o seu cadastro.</p>',L:1,cap:"O orquestrador abre o cadastro.",tech:"estado=alimentos.cadastro · render=formulário · dados pessoais ficam na Camada 1"}],
+  form:true},
  a3:{m:[{bot:'<p>Entendi que o assunto é <b>“Cobrar Pensão”</b>. Está correto?</p>',L:2,cap:"O NLP leve reconheceu a intenção, sem IA, e pede confirmação.",tech:"NLP: intenção pensao_atraso → assunto Cobrar Pensão · confiança 0,90 ≥ limiar (70% a 80%) · sem chamada ao motor"}],
   o:["Sim, é isso","Não, corrigir"]},
- a3k:{m:[{bot:'<p>Perfeito. Para seguir com o agendamento, preencha o seu cadastro.</p>',L:1,cap:"Assunto confirmado. O orquestrador abre o cadastro.",tech:"estado=alimentos.cadastro · render=formulário · dados pessoais ficam na Camada 1"}],
-  form:true},
  a3v:{m:[{bot:'<p>Cadastro validado.</p>',L:1,cap:"Validação dos campos feita em código, sem IA.",tech:"validação CPF, CEP, telefone, e-mail e data · dados pessoais não vão à IA · crédito=0"},
         {bot:'<p>Tenho estes horários disponíveis na sua unidade.</p>',q:"Escolha um horário:",L:1,cap:"O orquestrador consulta a agenda e mostra as vagas.",tech:"estado=alimentos.agenda · render=calendário · agenda via API · crédito=0"}],
   o:["Terça-feira, 10h","Quinta-feira, 14h"]},
  a4:{m:[{bot:'<p>Pronto! Seu atendimento foi agendado. Você vai receber a confirmação.</p>',L:1,cap:"Agendamento gravado uma única vez. Conversa resolvida sem IA.",tech:"idempotência no agendamento · sem agendamento duplicado · crédito=0 · Camada 3 não acionada"}]},
- b1:{m:[{bot:'<p>Claro. Escreva sua dúvida em poucas palavras.</p>',L:1,cap:"Texto livre liberado.",tech:"estado=duvida.relato · campo_livre=visível"}]},
+ a0:{m:[{bot:'<p>Conte resumidamente o que aconteceu. Você pode mencionar mais de um assunto na mesma mensagem.</p>',L:1,cap:"Serviço escolhido na lista. O orquestrador pede o relato em texto livre.",tech:"estado=agendamento.relato · serviço=Pensão Alimentícia · campo_livre=visível · crédito=0"}]},
+ b0:{m:[{bot:'<p>Claro. Escreva sua dúvida em poucas palavras.</p>',L:1,cap:"Texto livre liberado.",tech:"estado=duvida.relato · campo_livre=visível"}]},
+ b1f:{m:[{internal:true,L:2,cap:"O NLP leve não reconheceu nenhum assunto da Defensoria.",tech:"NLP: confiança 0,08 < limiar (70% a 80%) · aciona a Camada 3"},
+        {internal:true,L:3,seal:"ia",cap:"A IA também não tem certeza: o texto está fora do contexto.",tech:"motor: assunto=fora_do_escopo · confiança abaixo do limiar · nenhuma resposta inventada"},
+        {bot:'<p>Não entendi bem. Escolha uma opção da lista abaixo ou escreva de outro jeito.</p>',L:1,cap:"Quando a IA não tem certeza, a Júlia volta para a lista de opções, e o cidadão nunca fica sem saída.",tech:"fallback por regra · lista de serviços reapresentada · tentativa 1 de 3 · depois: atendimento humano"}],
+  svc:true},
  b2:{m:[{internal:true,L:2,cap:"O NLP leve não teve confiança suficiente.",tech:"NLP: confiança 0,52 < limiar (70% a 80%) · aciona a Camada 3"},
         {internal:true,L:3,seal:"ia",cap:"Dados pessoais viram marcadores antes da IA.",tech:"mascaramento regex + NER pt-BR: [NOME] [ENDERECO] · dado criminal: não"},
-        {bot:'<p>Entendi que o assunto é <b>“Pensão alimentícia”</b>. Está correto?</p>',L:3,cap:"A IA classificou o assunto e o orquestrador pede confirmação.",tech:"motor via interface compatível com OpenAI: Bedrock ou Ollama + Qwen3 (a análise técnica decide) · Copilot só em tópico legado"}],
-  o:["Sim, é isso","Não, corrigir"]},
- b3:{m:[{bot:'<p>Entendi sua dúvida sobre a pensão após a mudança de estado. Um defensor pode orientar o seu caso.</p>',q:"Como você prefere seguir?",L:3,cap:"A IA respondeu e o orquestrador retoma o controle.",tech:"resposta da IA validada pelo orquestrador · próxima etapa por regra · crédito usado: 1 chamada"}],
+        {bot:'<p>Entendi sua dúvida sobre a pensão após a mudança de estado. Um defensor pode orientar o seu caso.</p>',q:"Como você prefere seguir?",L:3,cap:"A IA respondeu e o orquestrador retoma o controle.",tech:"motor via interface compatível com OpenAI: Bedrock ou Ollama + Qwen3 (a análise técnica decide) · resposta validada pelo orquestrador · Copilot só em tópico legado"}],
   o:["Agendar atendimento","Falar com um atendente"]},
  c1:{block:true,m:[{bot:'<p>Para assuntos da área criminal, vou transferir você para um atendente.</p>',L:1,cap:"Área criminal: nenhum modelo de IA é usado.",tech:"rota determinística · Camadas 2 e 3 bloqueadas · sem exibição em tela aberta"}],next:"h1"},
  h1:{m:[{sys:"Transferindo para um atendente",L:4,seal:"hum",cap:"Handoff: o atendente recebe a conversa e o histórico.",tech:"handoff Dynamics Omnichannel · contexto preservado · IDs correlacionados (orquestrador, Copilot, Dynamics)"},
@@ -1044,34 +1090,35 @@ var F={
 var SC=[
  {name:"Cenário 1: Pensão alimentícia",steps:[
    {n:"start",t:"Abertura"},
-   {n:"n1",t:"Menu de assuntos",a:["b","Novo Agendamento"]},
-   {n:"a1",t:"Pedido do CEP",a:["b","Pensão alimentícia"]},
+   {n:"n1",t:"Lista de serviços",a:["b","Novo Agendamento"]},
+   {n:"a0",t:"Serviço escolhido",a:["r","Pensão Alimentícia"]},
+   {n:"a3",t:"Relato e confirmação",a:["t","o pai do meu filho parou de pagar a pensão faz 3 meses"],sug:true},
+   {n:"a1",t:"Pedido do CEP",a:["b","Sim, é isso"]},
    {n:"a1e",t:"CEP inválido",a:["t","1234"],cep:true},
-   {n:"a2",t:"CEP validado e relato",a:["t","12345-678"]},
-   {n:"a3",t:"Intenção e confirmação",a:["t","o pai do meu filho parou de pagar a pensão faz 3 meses"]},
-   {n:"a3k",t:"Cadastro",a:["b","Sim, é isso"]},
+   {n:"a2",t:"CEP validado e cadastro",a:["t","12345-678"]},
    {n:"a3v",t:"Validação e horários",a:["b","Validar cadastro"]},
    {n:"a4",t:"Agendamento",a:["b","Terça-feira, 10h"]}],
   who:"A Júlia, só com regras e NLP leve",
-  tech:"estado → validação CEP → DOL → NLP 0,90 ≥ limiar → confirmação → cadastro validado → agenda via API → idempotência"},
+  tech:"lista de serviços → relato → NLP 0,90 ≥ limiar → confirmação → validação CEP → DOL → cadastro validado → agenda via API → idempotência"},
  {name:"Cenário 2: Dúvida livre",steps:[
    {n:"start",t:"Abertura"},
-   {n:"n1",t:"Menu de assuntos",a:["b","Novo Agendamento"]},
-   {n:"b1",t:"Texto livre",a:["b","Outro assunto"]},
-   {n:"b2",t:"NLP, mascaramento e IA",a:["t","meu ex mudou de estado, como fica a pensão do meu filho?"]},
-   {n:"b3",t:"Confirmação e resposta",a:["b","Sim, é isso"]},
+   {n:"n1",t:"Lista de serviços",a:["b","Novo Agendamento"]},
+   {n:"b0",t:"Outro assunto",a:["r","Outro assunto"]},
+   {n:"b1f",t:"Texto fora do contexto e volta à lista",a:["t","qual a previsão do tempo amanhã?"]},
+   {n:"a0",t:"Serviço escolhido",a:["r","Pensão Alimentícia"]},
+   {n:"b2",t:"NLP, mascaramento e IA",a:["t","meu ex mudou de estado, como fica a pensão do meu filho?"],sug:true},
    {n:"h1",t:"Handoff ao atendente",a:["b","Falar com um atendente"]}],
-  who:"A Júlia com IA em um passo, depois um atendente",
-  tech:"NLP 0,52 < limiar → mascaramento regex + NER → motor (Bedrock ou Ollama + Qwen3, a análise técnica decide) → handoff Omnichannel"},
+  who:"A Júlia com IA em dois momentos (texto fora do contexto e dúvida), depois um atendente",
+  tech:"texto fora do contexto → IA sem certeza → volta à lista → relato → NLP 0,52 < limiar → mascaramento regex + NER → motor (Bedrock ou Ollama + Qwen3, a análise técnica decide) → handoff Omnichannel"},
  {name:"Cenário 3: Assunto criminal",steps:[
    {n:"start",t:"Abertura"},
-   {n:"n1",t:"Menu de assuntos",a:["b","Novo Agendamento"]},
-   {n:"c1",t:"Rota criminal e handoff",a:["b","Área criminal"]}],
+   {n:"n1",t:"Lista de serviços",a:["b","Novo Agendamento"]},
+   {n:"c1",t:"Escolha na lista e rota criminal",a:["r","Problema na área criminal"]}],
   who:"Um atendente, pelo Live Chat Omnichannel",
-  tech:"rota determinística · nenhum modelo de IA · sem exibição em tela aberta · handoff com contexto"}
+  tech:"escolha pela lista → rota determinística · nenhum modelo de IA · sem exibição em tela aberta · handoff com contexto"}
 ];
 var chat=$("#chat"),simEl=$("#sim"),pickEl=$("#pick"),sendB=$("#send");
-var S={sc:null,steps:[],k:-1,token:0,busy:false,playing:false,timer:null,usedIA:false,blocked:false,seen:[],lastWho:null,src:null,L:0,ended:false};
+var S={sc:null,steps:[],k:-1,token:0,busy:false,playing:false,timer:null,usedIA:false,iaN:0,blocked:false,seen:[],lastWho:null,src:null,L:0,ended:false};
 var instant=false;
 function wait(ms){if(instant)return Promise.resolve();return new Promise(function(r){setTimeout(r,reduce?Math.min(ms,120):ms)})}
 function scroll(){chat.scrollTop=chat.scrollHeight;drawLink()}
@@ -1081,7 +1128,7 @@ function hl(el){$$(".bub.hl",chat).forEach(function(b){b.classList.remove("hl")}
 function setLayer(m){
   if(S.seen.indexOf(m.L)<0)S.seen.push(m.L);S.L=m.L;
   for(var i=0;i<5;i++){var li=$("#st"+i);li.classList.toggle("on",i===m.L);li.classList.toggle("done",i!==m.L&&S.seen.indexOf(i)>=0);li.classList.toggle("off",S.blocked&&(i===2||i===3))}
-  if(m.seal==="ia")S.usedIA=true;
+  if(m.seal==="ia"){S.usedIA=true;S.iaN++}
   if(m.seal){var s=$("#seal");s.className="seal"+(m.seal==="ia"?" ia":m.seal==="hum"?" hum":"");s.textContent=m.seal==="ia"?"IA acionada":m.seal==="hum"?"Atendente":"sem IA"}
   $("#cap").textContent=m.cap;$("#techl").textContent=m.tech;
   drawLink();
@@ -1108,7 +1155,7 @@ function row(who,html,label,L){
 function typing(){var r=document.createElement("div");r.className="row";r.innerHTML='<div class="sp"></div><div class="col"><div class="bub typ" aria-label="Júlia está digitando"><i></i><i></i><i></i></div></div>';chat.appendChild(r);scroll();return r}
 function inputMode(mode,text){var b=$("#lcin");b.classList.toggle("off",mode==="off");b.classList.toggle("typing",mode==="typing");var ph=$("#ph");ph.textContent=text||(mode==="off"?"Escolha uma opção acima":"Ex.: preciso de remédio, quero cobrar pensão ou agendar");ph.classList.toggle("typed",!!text);if(mode!=="typing")sugShow(false)}
 var SUG=["Cobrar os Meses Atrasados","Se Defender de um Processo que estão Cobrando Pensão","Cobrar Pensão","Cobrança indevida"];
-function sugShow(on){var g=$("#lcsug");if(!g)return;if(on&&!g.querySelector("span")){SUG.forEach(function(t){var e=document.createElement("span");e.textContent=t;e.insertAdjacentHTML("beforeend",'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#1b7a5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');g.appendChild(e)})}g.classList.toggle("show",!!on)}
+function sugShow(on){var g=$("#lcsug");if(!g)return;if(on&&$(".lc-svc:not(.done)",chat))on=false;if(on&&!g.querySelector("span")){SUG.forEach(function(t){var e=document.createElement("span");e.textContent=t;e.insertAdjacentHTML("beforeend",'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#1b7a5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');g.appendChild(e)})}g.classList.toggle("show",!!on)}
 function playNode(id,my){
   var node=F[id];if(node.block)S.blocked=true;
   var p=Promise.resolve(),last=null;
@@ -1135,10 +1182,39 @@ function playNode(id,my){
       else{q.classList.add("pl");last.querySelector(".bub").appendChild(q)}
       scroll();
     }
+    if(node.svc&&last){last.querySelector(".col").insertBefore(svcCard(),last.querySelector(".ts"));scroll()}
     if(node.form&&last){last.querySelector(".col").insertBefore(cadForm(),last.querySelector(".ts"));scroll()}
     if(node.next)return wait(400).then(function(){if(my===S.token)return playNode(node.next,my)});
   });
 }
+var SVC=["Pensão Alimentícia","Divórcio ou Separação","Guarda ou visitas de filhos","Paternidade/Exame de DNA","Problema na área criminal","Violência doméstica","Vaga em creche","Problema Trabalhista","Outro assunto"];
+function svcCard(){
+  var c=document.createElement("div"),tg=nextR();c.className="lc-svc";
+  c.innerHTML='<p class="st" id="svq'+S.k+'">Para qual serviço você deseja atendimento? <span class="req" aria-hidden="true">*</span></p><div class="rl" role="radiogroup" aria-labelledby="svq'+S.k+'"></div><div class="qr sv"></div>';
+  var rl=c.querySelector(".rl");
+  SVC.forEach(function(t){var r=document.createElement("button");r.className="rd";r.setAttribute("role","radio");r.setAttribute("aria-checked","false");r.dataset.v=t;r.innerHTML='<i aria-hidden="true"></i><span></span>';r.querySelector("span").textContent=t;
+    if(t!==tg){r.disabled=true;r.classList.add("off");r.setAttribute("aria-disabled","true")}
+    r.onclick=function(){rdClick(r)};rl.appendChild(r)});
+  var b=document.createElement("button");b.textContent="Confirmar";b.dataset.v="Confirmar";b.onclick=function(){cfClick(b)};c.querySelector(".qr").appendChild(b);
+  return c;
+}
+function rdPick(r){$$(".rd",r.parentNode).forEach(function(x){x.setAttribute("aria-checked",x===r?"true":"false")})}
+function rdClick(r){
+  if(r.disabled||r.getAttribute("aria-checked")==="true")return;
+  var card=r.closest(".lc-svc");rdPick(r);r.classList.remove("go");
+  var cf=card.querySelector(".qr button");cf.classList.add("go");
+  setInstr("Agora clique em “Confirmar”, que está pulsando.");
+  if(inSim())cf.focus({preventScroll:true});
+}
+function nextR(){var nx=S.steps[S.k+1];return nx&&nx.a&&nx.a[0]==="r"?nx.a[1]:null}
+function cfClick(b){
+  if(b.disabled)return;
+  var card=b.closest(".lc-svc"),r=$$(".rd",card).filter(function(x){return x.getAttribute("aria-checked")==="true"})[0];
+  if(!r){setInstr("Primeiro marque a opção que está pulsando na lista.",true);return}
+  if(nextR()===r.dataset.v&&!S.busy)doNext();
+}
+function cepF(a){return a.filter(function(s){return !s.cep||$("#cepErr").checked})}
+function svcClose(){$$(".lc-svc:not(.done)",chat).forEach(function(c){c.classList.add("done");$$("button",c).forEach(function(x){x.disabled=true;x.classList.remove("go")})})}
 var CAD=[["Nome completo","Nome Sobrenome (exemplo)",1],["CPF","000.000.000-00"],["RG ou RNE","00.000.000-0"],["CEP","12345-678"],["Número da residência","123"],["Telefone com DDD","(11) 90000-0000"],["E-mail","cidadao@exemplo.com"],["Data de nascimento","01/01/1990"],["Nome completo da mãe","Nome Sobrenome (exemplo)",1]];
 var CADPH={"Nome completo":"Nome completo","CPF":"000.000.000-00","RG ou RNE":"12.345.678-X","CEP":"00000-000","Número da residência":"Ex.: 123","Telefone com DDD":"(11) 91234-5678","E-mail":"nome@exemplo.com","Data de nascimento":"DD/MM/AAAA","Nome completo da mãe":"Nome completo da mãe"};
 function cadForm(){
@@ -1166,6 +1242,8 @@ function doAction(a){
       var cf=b.closest(".lc-cad");if(cf){cf.classList.add("ok");$$(".ci",cf).forEach(function(e){e.textContent=e.dataset.v;e.classList.add("fill")});b.textContent="Cadastro validado"}}
     return Promise.resolve();
   }
+  if(a[0]==="r"){var sc=$$(".lc-svc:not(.done)",chat).pop();if(sc){var rr=$$(".rd",sc).filter(function(x){return x.dataset.v===a[1]})[0];if(rr)rdPick(rr);sc.querySelector(".qr button").classList.add("sel")}}
+  svcClose();
   sendB.classList.remove("go");sendB.disabled=true;
   var r=document.createElement("div");r.className="me";if(!instant)r.classList.add("anim");r.innerHTML='<div class="bub"><span class="tx"></span><span class="tsi">Agora</span></div><div class="ts"><span class="lyr">Camada 0</span></div>';r.querySelector(".tx").textContent=a[1];
   chat.appendChild(r);S.lastWho="me";inputMode("off","Aguarde a resposta");
@@ -1177,12 +1255,12 @@ function renderStep(i,my){
   var p=st.a?doAction(st.a):Promise.resolve();
   return p.then(function(){if(my===S.token)return playNode(st.n,my)});
 }
-function typeIn(text,my){
+function typeIn(text,my,sg,pause){
+  if(pause&&!instant&&!reduce){inputMode("typing","");return wait(1400).then(function(){if(my!==S.token)return;return typeIn(text,my,sg,false)})}
   inputMode("typing","");var ph=$("#ph");
-  var sg=/pens/i.test(text);
   if(instant||reduce){ph.textContent=text;if(sg)sugShow(true);return Promise.resolve()}
   var n=0;
-  return new Promise(function(res){(function tick(){if(my!==S.token)return res();n=Math.min(text.length,n+2);ph.innerHTML="";ph.textContent=text.slice(0,n);if(sg&&n>=4)sugShow(true);var c=document.createElement("span");c.className="caret";ph.appendChild(c);if(n<text.length)setTimeout(tick,35);else{setTimeout(function(){if(c.parentNode)c.remove();res()},250)}})()});
+  return new Promise(function(res){(function tick(){if(my!==S.token)return res();n=Math.min(text.length,n+2);ph.innerHTML="";ph.textContent=text.slice(0,n);if(sg&&/pens/i.test(text.slice(0,n)))sugShow(true);var c=document.createElement("span");c.className="caret";ph.appendChild(c);if(n<text.length)setTimeout(tick,35);else{setTimeout(function(){if(c.parentNode)c.remove();res()},250)}})()});
 }
 function progress(){
   var N=S.steps.length,k=S.k;
@@ -1200,11 +1278,17 @@ function afterStep(my){
     inputMode("off");
     var b=$$(".qr button",chat).filter(function(x){return !x.disabled&&x.dataset.v===nx.a[1]}).pop();
     if(b){b.classList.add("go");b.setAttribute("aria-label",nx.a[1]+" (próxima ação)")}
-    setInstr("Clique no botão destacado no chat: “"+nx.a[1]+"”.");
+    setInstr("Clique no botão “"+nx.a[1]+"”, que está pulsando no chat.");
     p=Promise.resolve(b);
+  }else if(nx.a[0]==="r"){
+    inputMode("off");
+    var sc=$$(".lc-svc:not(.done)",chat).pop(),rb=sc?$$(".rd",sc).filter(function(x){return x.dataset.v===nx.a[1]})[0]:null;
+    if(rb){rb.classList.add("go");rb.setAttribute("aria-label",nx.a[1]+" (próxima ação)")}
+    setInstr("Marque “"+nx.a[1]+"”, que está pulsando na lista. Depois clique em “Confirmar”.");
+    p=Promise.resolve(rb);
   }else{
-    setInstr("O texto do cidadão já está no campo. Clique no botão de enviar destacado para enviar.");
-    p=typeIn(nx.a[1],my).then(function(){sendB.disabled=false;sendB.classList.add("go");return sendB});
+    setInstr("O texto do cidadão já está no campo. Clique no botão de enviar, que está pulsando.");
+    p=typeIn(nx.a[1],my,!!nx.sug,!!F[S.steps[S.k].n].svc).then(function(){if(my!==S.token)return null;sendB.disabled=false;sendB.classList.add("go");return sendB});
   }
   p.then(function(el){if(my!==S.token)return;S.busy=false;if(focus&&el)el.focus({preventScroll:true});scroll();schedule()});
 }
@@ -1222,7 +1306,7 @@ function finish(){
   var blk=S.blocked?'<dt>Bloqueio</dt><dd>Camadas 2 e 3 desligadas nesta rota</dd>':'';
   var sm=$("#sum");
   sm.innerHTML='<h3 id="sumT">Resumo: '+sc.name.replace(/^Cenário \d: /,"")+'</h3><dl><dt>Camadas usadas</dt><dd class="chips">'+chips+'</dd>'+blk+
-   '<dt>Crédito de IA</dt><dd>'+(S.usedIA?'Gastou: 1 chamada à Camada 3, com texto mascarado':'Não gastou (crédito=0)')+'</dd>'+
+   '<dt>Crédito de IA</dt><dd>'+(S.usedIA?'Gastou: '+S.iaN+(S.iaN>1?' chamadas':' chamada')+' à Camada 3, com texto mascarado':'Não gastou (crédito=0)')+'</dd>'+
    '<dt>Quem atendeu</dt><dd>'+sc.who+'</dd></dl><div class="techl">'+sc.tech+'</div>'+
    '<div class="acts"><button class="btn" id="sumOther">Ver outro cenário</button><button class="btn ghost" id="sumAgain">Repetir este cenário</button></div>';
   $("#now").hidden=true;sm.hidden=false;$(".simR").classList.add("done");
@@ -1232,7 +1316,7 @@ function finish(){
   if(inSim())$("#sumOther").focus({preventScroll:true});
 }
 function reset(){
-  S.token++;clearTimeout(S.timer);chat.innerHTML="";S.usedIA=false;S.blocked=false;S.seen=[];S.lastWho=null;S.src=null;S.L=0;S.k=-1;S.busy=false;S.ended=false;
+  S.token++;clearTimeout(S.timer);chat.innerHTML="";S.usedIA=false;S.iaN=0;S.blocked=false;S.seen=[];S.lastWho=null;S.src=null;S.L=0;S.k=-1;S.busy=false;S.ended=false;
   for(var i=0;i<5;i++)$("#st"+i).className="";
   $("#seal").className="seal";$("#seal").textContent="sem IA";$("#cap").textContent="";$("#techl").textContent="";
   $("#now").hidden=false;$("#sum").hidden=true;$(".simR").classList.remove("done");$("#sum").innerHTML="";
@@ -1247,11 +1331,12 @@ function rebuild(target){
     afterStep(my)});
 }
 function start(i){
-  S.sc=SC[i];S.steps=SC[i].steps.filter(function(s){return !s.cep||$("#cepErr").checked});
+  S.base=i;S.sc=SC[i];S.steps=SC[i].steps.filter(function(s){return !s.cep||$("#cepErr").checked});
   pickEl.hidden=true;simEl.hidden=false;$("#scName").textContent=S.sc.name;
   restart();
 }
 function restart(){
+  if(S.base!=null){S.sc=SC[S.base];S.steps=cepF(SC[S.base].steps);$("#scName").textContent=S.sc.name}
   var keep=S.playing;reset();S.playing=keep;var my=S.token;S.busy=true;S.k=0;
   setInstr("A Júlia abre a conversa. Aguarde.");progress();
   renderStep(0,my).then(function(){afterStep(my)});
